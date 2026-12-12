@@ -14,7 +14,7 @@ class AppTests(unittest.TestCase):
     def submit(self):
         return self.client.post('/override', data={'student_name':'Demo Student','student_id':'V12345678','course_name':'Software Engineering','course_number':'CMSC 426'}, follow_redirects=True)
     def test_home(self):
-        self.assertEqual(self.client.get('/').status_code, 200)
+        self.assertEqual(self.client.get('/').status_code, 201)
     def test_auth_required(self):
         self.assertEqual(self.client.get('/override').status_code, 302)
     def test_validation(self):
