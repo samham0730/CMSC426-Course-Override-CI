@@ -28,21 +28,21 @@ class AppTests(unittest.TestCase):
             self.assertEqual(Override.query.count(), 1)
             self.assertEqual(len(outbox), 1)
     def test_authorization(self):
-    self.login()
-    self.submit()
-
-    self.client.post('/logout')
-    self.login('other')
-
-    # Another user cannot access the original request
-    self.assertEqual(self.client.get('/request/1').status_code, 403)
-
-    # Another user should have an empty request history
-    response = self.client.get('/history')
-
-    self.assertEqual(response.status_code, 200)
-    self.assertIn(b'No requests yet.', response.data)
-    self.assertNotIn(b'Demo Student', response.data)
+        self.login()
+        self.submit()
+    
+        self.client.post('/logout')
+        self.login('other')
+    
+        # Another user cannot access the original request
+        self.assertEqual(self.client.get('/request/1').status_code, 403)
+    
+        # Another user should have an empty request history
+        response = self.client.get('/history')
+    
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b'No requests yet.', response.data)
+        self.assertNotIn(b'Demo Student', response.data)
     def test_404(self):
         self.assertEqual(self.client.get('/missing').status_code, 404)
     def test_500(self):
